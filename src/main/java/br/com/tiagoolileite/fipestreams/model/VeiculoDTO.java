@@ -2,6 +2,7 @@ package br.com.tiagoolileite.fipestreams.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+// Campos omitidos: codeFipe, fuelAcronym, referenceMonth, priceHistory, vehicleType
 public record VeiculoDTO(
         @JsonProperty("brand")
         String marca,

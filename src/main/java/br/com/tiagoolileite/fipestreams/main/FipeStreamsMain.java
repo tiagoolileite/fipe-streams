@@ -105,7 +105,6 @@ public class FipeStreamsMain {
 
     private ModeloDTO selecionarModelo(List<ModeloDTO> modelos) {
         String nomeModelo;
-        String codigoModelo;
         List<ModeloDTO> resultado;
         Optional<ModeloDTO> modeloSelecionado = Optional.empty();
 
@@ -116,7 +115,7 @@ public class FipeStreamsMain {
             String nomeParcial = nomeModelo;
             resultado = modelos.stream()
                     .filter(m -> m.nome().toLowerCase().contains(nomeParcial.toLowerCase()))
-                    .collect(Collectors.toList());
+                    .toList();
 
             if (resultado.isEmpty()) {
                 System.out.println("\nModelo não encontrado! Tente novamente.");
@@ -125,7 +124,7 @@ public class FipeStreamsMain {
 
         do {
             exibirMenuModeloFinal(resultado);
-            codigoModelo = scanner.nextLine().trim();
+            String codigoModelo = scanner.nextLine().trim();
 
             try {
                 int codigoModeloFinal = Integer.parseInt(codigoModelo);
